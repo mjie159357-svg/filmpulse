@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * 语义化配色（RGB 三元组，供 Tailwind 以 <alpha-value> 注入透明度）：
+ * 本项目为影视聚合前端，深色主题为炭黑影院风 + 朱红主色；浅色主题为对应白底变体。
+ */
+:root {
+  --c-page: 247 247 249;           /* #f7f7f9 */
+  --c-surface: 255 255 255;        /* #ffffff */
+  --c-surface-raised: 250 250 252;
+  --c-card: 255 255 255;
+  --c-chip: 240 241 244;           /* #f0f1f4 */
+  --c-hover: 231 233 238;          /* #e7e9ee */
+  --c-line: 227 229 234;           /* #e3e5ea */
+  --c-content: 24 26 31;           /* #181a1f */
+  --c-muted: 93 99 110;            /* #5d636e */
+  --c-faint: 120 128 140;          /* #78808c */
+  --c-accent: 201 43 37;           /* 朱红主色 */
+  --c-accent-hover: 179 36 31;
+  --c-on-accent: 255 255 255;      /* accent 实心底上的文字色 */
+  /* 语义状态色（亮色主题取偏深值，保证浅底上的对比度） */
+  --c-danger: 220 38 38;           /* red-600 */
+  --c-danger-hover: 185 28 28;     /* red-700 */
+  --c-success: 22 163 74;          /* green-600 */
+  --c-warning: 217 119 6;          /* amber-600 */
+  --c-info: 201 43 37;
+  --c-rating: 234 158 41;          /* 评分金 */
+  /* 实心状态底色（配白字）：比「文字用」色更深一档，保证白字对比度 ≥ 4.5:1 */
+  --c-danger-solid: 185 28 28;     /* red-700 */
+  --c-success-solid: 21 128 61;     /* green-700 */
+  --c-warning-solid: 180 83 9;     /* amber-700 */
+  --c-info-solid: 179 36 31;
+  color-scheme: light;
+}
+
+.dark {
+  /* 炭黑影院主题：深炭灰底 + 朱红点缀，卡片/面板逐级抬亮 */
+  --c-page: 13 15 19;              /* #0d0f13 页面底色 */
+  --c-surface: 22 25 31;           /* #16191f 弹窗/抽屉底色 */
+  --c-surface-raised: 28 32 39;    /* #1c2027 抬亮面板 */
+  --c-card: 23 26 32;              /* #171a20 卡片底色 */
+  --c-chip: 32 36 44;              /* #20242c 输入框/胶囊底色 */
+  --c-hover: 41 46 55;             /* #292e37 悬停态 */
+  --c-line: 40 45 54;              /* #282d36 边框 */
+  --c-content: 236 239 244;        /* #eceff4 主文本 */
+  --c-muted: 163 171 184;          /* #a3abb8 次级文本 */
+  --c-faint: 130 139 153;          /* #828b99 三级文本 */
+  --c-accent: 226 58 51;           /* 朱红主色 */
+  --c-accent-hover: 239 76 68;
+  --c-on-accent: 255 255 255;
+  /* 语义状态色（暗色主题取中等明度值，保证炭黑底上的对比度） */
+  --c-danger: 239 68 68;           /* red-500 */
+  --c-danger-hover: 248 113 113;   /* red-400 */
+  --c-success: 34 197 94;          /* green-500 */
+  --c-warning: 245 158 11;         /* amber-500 */
+  --c-info: 226 58 51;
+  --c-rating: 245 181 68;          /* 评分金 */
+  /* 实心状态底色（配白字）：与亮色一致取深档，避免琥珀/绿色底白字对比度不足 */
+  --c-danger-solid: 185 28 28;     /* red-700 */
+  --c-success-solid: 21 128 61;     /* green-700 */
+  --c-warning-solid: 180 83 9;     /* amber-700 */
+  --c-info-solid: 179 36 31;
+  color-scheme: dark;
+}
+
+html,
+body {
+  @apply bg-page text-content antialiased;
+}
+
+/* 暗色主题：页面顶部朱红氛围光晕（固定不随滚动位移） */
+.dark body {
+  background:
+    radial-gradient(70% 420px at 50% -10%, rgba(226, 58, 51, 0.12) 0%, transparent 70%),
+    linear-gradient(180deg, rgb(13 15 19), rgb(22 25 31)) fixed;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+@layer components {
+  .card {
+    @apply bg-card border border-line rounded-xl overflow-hidden transition-all duration-200;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed;
+    /* 统一焦点环：键盘用户可见，与 .input 同一规格 */
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-on-accent hover:bg-accent-hover;
+  }
+  .btn-ghost {
+    @apply btn bg-chip text-muted hover:bg-hover hover:text-content border border-line;
+  }
+  .input {
+    @apply bg-chip border border-line rounded-lg px-3 py-2 text-sm text-content placeholder:text-faint;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:border-accent;
+  }
+  .tag {
+    @apply inline-flex items-center text-xs px-1.5 py-0.5 rounded-full;
+  }
+  /* 小尺寸按钮：定义在 .btn-* 之后，确保尺寸覆盖生效（与 .btn-primary / .btn-ghost 组合使用） */
+  .btn-sm {
+    @apply btn px-2.5 py-1 text-xs;
+  }
+  /* 胶囊控件（筛选、分类标签）：统一内边距与圆角 */
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] transition-colors;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-line rounded-full;
+  }
+
+  /* 首页区块标题：左侧朱红竖条 + 加粗标题 */
+  .section-title {
+    @apply flex items-center gap-2.5 text-base font-semibold text-content;
+  }
+  .section-title::before {
+    content: '';
+    @apply inline-block h-4 w-1 rounded-full bg-accent;
+  }
+}
+
+/* 行数截断 */
+.line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* 播放器集数激活态 */
+.episode-active {
+  background: rgb(var(--c-accent)) !important;
+  border-color: rgb(var(--c-accent)) !important;
+  color: rgb(var(--c-on-accent)) !important;
+}
+
+/* 品牌渐变字（朱红 → 暖橙） */
+.brand-gradient {
+  background: linear-gradient(135deg, #ff5a4e 0%, #f7903a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* LIVE 呼吸红点（直播页标识） */
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #ef4444;
+  animation: live-breathe 2s ease-in-out infinite;
+}
+@keyframes live-breathe {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+  50% { opacity: 0.55; box-shadow: 0 0 0 4px rgba(239, 68, 68, 0); }
+}
+
+/*
+ * iOS Safari 在聚焦字号小于 16px 的输入框时会强制放大整页，
+ * 且放大后不会自动缩回（页面表现为"错位"）。
+ * 表单控件在触屏窄屏统一提到 16px；桌面端保持原字号。
+ *
+ * 断点取 640px 而不是 767px：本项目其余响应式都以 Tailwind 的 sm(640px) 为界，
+ * 用 767 会让 640–767 这段（大手机横屏、小平板竖屏）落到「桌面版式 + 手机字号」的
+ * 混搭区间。640px 与 Tailwind 的 max-sm 变体取值一致，等价于 max-sm。
+ */
+@media (max-width: 640px) and (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/*
+ * 触屏设备：放大可点区域，避免 12px 小字按钮/图标在手机上难以点中。
+ * 只作用在粗指针（手指）环境，不影响桌面鼠标操作精度。
+ */
+@media (pointer: coarse) {
+  .btn-sm {
+    @apply min-h-[36px] px-3;
+  }
+  .chip {
+    @apply min-h-[28px] px-2.5;
+  }
+}
+
+/*
+ * 播放器控制条在窄屏没有多余横向空间：
+ * 上/下集控件会把右侧的「网页全屏」「全屏」挤出可视区（手机上表现为图标显示不全）。
+ * 只在窄于 640px 时收起这两个控件——手机横屏、平板仍有空间，可以保留。
+ * 切集在任何情况下都还能用播放器下方的按钮。
+ */
+@media (max-width: 640px) {
+  /* 竖屏空间只够放「播放 + 时间 + 设置 + 网页全屏 + 全屏」：
+     音量交给系统按键，截图与画中画在手机上很少用，一并收起，
+     保证最右侧的全屏按钮完整可见 */
+  .art-control-prev-episode,
+  .art-control-next-episode,
+  .art-control-volume,
+  .art-control-screenshot,
+  .art-control-pip {
+    display: none !important;
+  }
+
+  /* 00:04 / 01:26:30 这种长文本占宽最多，缩字号再收紧内边距 */
+  .art-control-time {
+    font-size: 11px;
+    padding: 0 2px;
+  }
+
+  /* 默认每个图标 46px，竖屏下收到 40px —— 省出的宽度正好让最后一个全屏按钮不贴边 */
+  .art-control-playAndPause,
+  .art-control-setting,
+  .art-control-fullscreenWeb,
+  .art-control-fullscreen {
+    width: 40px !important;
+    min-width: 40px !important;
+  }
+}
