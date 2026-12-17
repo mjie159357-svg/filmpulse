@@ -1,0 +1,15 @@
+{
+  "name": "FilmPulse 可选扩展点播源",
+  "version": 2,
+  "sources": [
+    { "name": "暴风资源", "url": "https://bfzyapi.com/api.php/provide/vod" },
+    { "name": "闪电资源", "url": "https://sdzyapi.com/api.php/provide/vod" },
+    { "name": "索尼资源", "url": "https://suoniapi.com/api.php/provide/vod" },
+    { "name": "天涯资源", "url": "https://tyyszy.com/api.php/provide/vod" },
+    { "name": "速播资源", "url": "https://subocj.com/api.php/provide/vod" },
+    { "name": "快车资源", "url": "https://caiji.kuaichezy.org/api.php/provide/vod" },
+    { "name": "红牛资源", "url": "https://www.hongniuzy2.com/api.php/provide/vod" },
+    { "name": "ikun资源", "url": "https://ikunzyapi.com/api.php/provide/vod" }
+  ],
+  "liveSources": []
+}
