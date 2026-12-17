@@ -6,6 +6,13 @@ out/
 *.tsbuildinfo
 vitest-results.json
 *.log
+.npm-cache/
+
+# 开场素材：仓库只保留程序实际引用的两个视频，候选素材留在本地不入库
+public/splash/*.jpg
+public/splash/videos/*
+!public/splash/videos/open-ocean.mp4
+!public/splash/videos/fish-school.mp4
 
 # AI 工具产物（本机会话/缓存数据，不入库）
 .mimosa/

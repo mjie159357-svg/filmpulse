@@ -130,6 +130,24 @@ body {
   }
 }
 
+/* 海报缓慢缩放（Ken Burns 感）：静态封面也有轻微动态 */
+@keyframes kenburns {
+  0% { transform: scale(1) translateY(0); }
+  100% { transform: scale(1.08) translateY(-2%); }
+}
+.animate-kenburns {
+  animation: kenburns 8s ease-in-out infinite alternate;
+}
+
+/* 开场：实景底图缓慢上下浮动（波浪起伏感，不做整图缩放） */
+@keyframes float-soft {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-1.5%); }
+}
+.animate-float-soft {
+  animation: float-soft 7s ease-in-out infinite alternate;
+}
+
 /* 行数截断 */
 .line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }

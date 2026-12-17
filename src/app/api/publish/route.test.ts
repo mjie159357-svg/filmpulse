@@ -44,9 +44,9 @@ beforeEach(() => {
 });
 
 describe('POST /api/publish', () => {
-  it('未登录直接被守卫拦下', async () => {
+  it('无需登录即可通过守卫（空源仍按字段校验返回 400）', async () => {
     const res = await POST(makeRequest({ sources: [] }, { authenticated: false }));
-    expect(res.status).toBe(401);
+    expect(res.status).toBe(400);
   });
 
   it('请求体不是合法 JSON 时返回 400', async () => {

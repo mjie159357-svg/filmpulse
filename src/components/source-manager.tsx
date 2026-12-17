@@ -1337,7 +1337,7 @@ function SourceSubscriptions() {
   );
 }
 
-/** 配置导入导出（导出受登录门控；导入前先解析预览再确认，避免误覆盖） */
+/** 配置导入导出（导入前先解析预览再确认，避免误覆盖） */
 function ConfigIoPanel() {
   const { toast } = useToast();
   const { verified, openLogin } = useAuth();

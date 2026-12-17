@@ -39,27 +39,21 @@
 # 安装依赖
 npm install
 
-# 开发模式（默认 8080 端口）
-PASSWORD=dev-password npm run dev
+# 开发模式（默认 8080 端口，无需登录）
+npm run dev
 
 # 生产构建与启动
 npm run build
-PASSWORD=your-password npm start
+npm start
 ```
 
-Windows PowerShell 下设置环境变量：
-
-```powershell
-$env:PASSWORD = "dev-password"
-npm run dev
-```
+本版本已取消访问密码，启动时无需设置任何账号密码。
 
 ## 环境变量
 
 | 变量 | 必填 | 说明 |
 | --- | --- | --- |
-| `PASSWORD` | 是 | 访问密码；未设置时站点会提示管理员配置 |
-| `PROXY_SECRET` | 否 | 会话 / 代理签名密钥；不设置时从 PASSWORD 派生（多实例部署建议显式设置） |
+| `PROXY_SECRET` | 否 | 代理签名密钥；不设置时内部随机生成（多实例部署建议显式设置） |
 | `DEFAULT_SOURCES` | 否 | 环境变量预置采集站（JSON 数组），与内置预置源一并下发 |
 | `DEFAULT_LIVE_SOURCES` | 否 | 预置直播源（M3U 订阅），JSON 数组 |
 | `DEFAULT_SUBSCRIPTIONS` | 否 | 预置数据源订阅（JSON 数组），首次访问自动导入点播源与直播源 |
