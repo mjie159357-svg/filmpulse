@@ -1,5 +1,4 @@
 import { NextResponse } from 'next/server';
-import { isPasswordConfigured, sessionFromCookieHeader } from '@/lib/auth';
 import { getEnvSources } from '@/lib/env-sources';
 import { getEnvLiveSources } from '@/lib/env-live-sources';
 import { getEnvSubscriptions } from '@/lib/env-subscriptions';
@@ -9,10 +8,11 @@ import { DEFAULT_SOURCES } from '@/lib/default-sources';
 
 export const runtime = 'nodejs';
 
-/** 站点状态：客户端据此决定是否弹出登录框 / 提示管理员配置密码，并获取预置采集站与预置直播源 */
-export async function GET(req: Request) {
-  const passwordRequired = isPasswordConfigured();
-  const verified = passwordRequired && sessionFromCookieHeader(req.headers.get('cookie'));
+/** 站点状态：返回预置采集站与预置直播源；本版本已取消登录墙 */
+export async function GET() {
+  // 本版本取消访问密码：站点不设登录墙，始终视为已就绪。
+  const passwordRequired = false;
+  const verified = true;
   return NextResponse.json({
     passwordRequired,
     verified,

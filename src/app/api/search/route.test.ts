@@ -193,13 +193,14 @@ describe('POST /api/search', () => {
     expect(await fresh.json()).toEqual({ list: [], failures: [] });
   });
 
-  it('未登录返回 401，未配置密码返回 503', async () => {
+  it('守卫不再拦截：无密码 / 无会话均放行', async () => {
     vi.stubGlobal('fetch', vi.fn());
     const saved = process.env.PASSWORD;
     delete process.env.PASSWORD;
     try {
       const noPassword = await POST(makeRequest({ wd: 'x', sources: SOURCES }));
-      expect(noPassword.status).toBe(503);
+      // 本版本取消登录墙：不再返回 401 / 503，能否成功取决于上游采集站
+      expect([401, 503]).not.toContain(noPassword.status);
     } finally {
       process.env.PASSWORD = saved;
     }
@@ -209,6 +210,6 @@ describe('POST /api/search', () => {
       body: JSON.stringify({ wd: 'x', sources: SOURCES }),
     });
     const unauthorized = await POST(noCookie);
-    expect(unauthorized.status).toBe(401);
+    expect([401, 503]).not.toContain(unauthorized.status);
   });
 });

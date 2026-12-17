@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useEffect, useState, type ReactNode } from 'react';
 import { ToastProvider } from './toast';
 import { AuthProvider } from './auth';
+import { SplashScreen } from './splash';
 import { ThemeProvider } from './theme';
 import { GlobalDownloadManager } from './download-manager';
 import { useAppStore, hydrateLiveProbeResults } from '@/lib/store';
@@ -36,8 +37,6 @@ export function Providers({ children }: { children: ReactNode }) {
       })
       .then((d) => {
         // 预置数据（DEFAULT_SOURCES / DEFAULT_LIVE_SOURCES / DEFAULT_SUBSCRIPTIONS）
-        // 预置订阅要经鉴权接口拉取，首屏这次可能发生在登录之前而 401 静默失败；
-        // 登录成功后由 AuthProvider 再调一次 applyEnvPresets 补齐（函数幂等）
         if (d) return applyEnvPresets(d);
       })
       .catch(() => {});
@@ -51,6 +50,7 @@ export function Providers({ children }: { children: ReactNode }) {
               挂在 Header 里会让 /watch 等不渲染 Header 的页面派发的事件凭空丢失 */}
           <GlobalDownloadManager />
           <AuthProvider>{children}</AuthProvider>
+          <SplashScreen />
         </ToastProvider>
       </ThemeProvider>
     </QueryClientProvider>

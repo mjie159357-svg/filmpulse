@@ -5,6 +5,8 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
 import { Header } from '@/components/header';
 import { RecommendSection } from '@/components/douban-section';
+import { FeaturedStrip } from '@/components/featured-strip';
+import { HeroCarousel } from '@/components/hero-carousel';
 import { DetailModal } from '@/components/detail-modal';
 import { AggregatedCard, aggregateResults } from '@/components/video-card';
 import { useAppStore, resolveSource, isInDisabledSubscription, isSourceDisabled } from '@/lib/store';
@@ -194,14 +196,18 @@ function HomeContent() {
           />
         )}
 
+        {/* 搜索框上方：热榜大轮播（仅首页推荐态展示） */}
+        {!urlQuery && (
+          <HeroCarousel
+            onPick={(title) => {
+              setInput(title);
+              runSearch(title);
+            }}
+          />
+        )}
+
         {/* 搜索区 */}
-        <section className={cn('flex flex-col items-center', urlQuery ? 'mb-6' : 'mt-10 mb-9')}>
-          {!urlQuery && (
-            <header className="text-center mb-7">
-              <h1 className="text-4xl sm:text-5xl font-bold brand-gradient tracking-tight">影脉 FilmPulse</h1>
-              <p className="mt-3 text-sm sm:text-base text-muted">海量影视 · 一站聚合搜索，多源对比任选播放</p>
-            </header>
-          )}
+        <section className={cn('flex flex-col items-center', urlQuery ? 'mb-6' : 'mb-8')}>
           {urlQuery && <h1 className="sr-only">影脉影视搜索</h1>}
           {/* 定位容器比胶囊宽一圈：浮层按它的宽度对齐，接缝处不会与胶囊边框错位 1px */}
           <div ref={searchHistory.containerRef} className="relative w-full max-w-2xl">
@@ -379,14 +385,22 @@ function HomeContent() {
           </section>
         )}
 
-        {/* 首页推荐（有搜索时隐藏） */}
+        {/* 热门速览横条 + 首页推荐（有搜索时隐藏） */}
         {!urlQuery && (
-          <RecommendSection
-            onPick={(title) => {
-              setInput(title);
-              runSearch(title);
-            }}
-          />
+          <>
+            <FeaturedStrip
+              onPick={(title) => {
+                setInput(title);
+                runSearch(title);
+              }}
+            />
+            <RecommendSection
+              onPick={(title) => {
+                setInput(title);
+                runSearch(title);
+              }}
+            />
+          </>
         )}
       </main>
 
