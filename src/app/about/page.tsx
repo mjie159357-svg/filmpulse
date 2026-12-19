@@ -17,18 +17,9 @@ export default function AboutPage() {
         </section>
 
         <section>
-          <h2 className="text-base font-semibold text-content mb-2.5">开源署名</h2>
+          <h2 className="text-base font-semibold text-content mb-2.5">开源协议</h2>
           <p className="text-sm text-muted leading-relaxed">
-            本项目基于开源项目{' '}
-            <a
-              href="https://github.com/LibreSpark/LibreTV"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-accent hover:underline"
-            >
-              LibreSpark/LibreTV
-            </a>
-            （GNU AGPL-3.0 协议）进行二次开发，原始代码版权归原作者所有，项目保留其开源协议与版权声明。
+            影脉 FilmPulse 以 GNU AGPL-3.0-or-later 协议开源，协议全文见项目仓库根目录的 LICENSE 文件，版权与致谢信息见 NOTICE 文件。
           </p>
         </section>
 
