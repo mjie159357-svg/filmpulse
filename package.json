@@ -2,11 +2,11 @@
   "name": "filmpulse",
   "version": "1.0.0",
   "private": true,
-  "description": "影脉 FilmPulse · 免费影视聚合搜索与观看平台（基于开源项目 LibreTV 二次开发，AGPL-3.0）",
+  "description": "影脉 FilmPulse · 免费影视聚合搜索与在线观看平台（Next.js 15 + TypeScript + Tailwind CSS + PWA）",
   "license": "AGPL-3.0-or-later",
   "repository": {
     "type": "git",
-    "url": "https://github.com/<your-account>/filmpulse.git"
+    "url": "https://github.com/mjie159357-svg/filmpulse.git"
   },
   "keywords": [
     "video",
