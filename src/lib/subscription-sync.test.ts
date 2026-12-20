@@ -49,8 +49,8 @@ const status = (over: Partial<AuthStatusResponse> = {}): AuthStatusResponse => (
 const payload: SourceListPayload = {
   name: 'LibreTV-List',
   sources: [
-    { name: '非凡影视', url: 'https://sub-a.example.com/api.php/provide/vod/from/ffm3u8' },
-    { name: '如意资源', url: 'https://sub-b.example.com/api.php/provide/vod' },
+    { name: '非凡影视', url: 'https://vod-a.example.com/api.php/provide/vod' },
+    { name: '如意资源', url: 'https://vod-b.example.com/api.php/provide/vod' },
   ],
   liveSources: [],
 };
