@@ -180,7 +180,7 @@ export function SplashScreen() {
 
       {/* 海底段文案：居中，换一种排版 */}
       <div
-        className="pointer-events-none relative z-10 flex h-full flex-col items-center justify-end px-6 pb-24 text-center transition-all duration-1000 ease-out sm:pb-28"
+        className="pointer-events-none absolute inset-0 z-10 flex h-full w-full flex-col items-center justify-end px-6 pb-24 text-center transition-all duration-1000 ease-out sm:pb-28"
         style={{
           opacity: showUnderwaterText ? 1 : 0,
           transform: showUnderwaterText ? 'translateY(0) scale(1)' : 'translateY(16px) scale(0.985)',
